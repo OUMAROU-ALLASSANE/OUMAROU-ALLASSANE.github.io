@@ -178,8 +178,10 @@ p{margin:0 0 1em;max-width:66ch}
 /* ---------- hero ---------- */
 .hero{padding-top:56px;padding-bottom:12px}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+.hero-role{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:-4px 0 18px;color:var(--ink);max-width:34ch}
+.lab-wrap{max-width:420px}
 @media (min-width:820px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 320px;gap:48px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}
 }
 .hero h1{
   font-size:var(--s-4);font-weight:700;line-height:.98;letter-spacing:-.035em;
@@ -458,6 +460,7 @@ footer{
             <span class="given">Malick</span>
             <span class="family">Oumarou</span>
           </h1>
+          <p class="hero-role" data-i18n-html="hero.role"></p>
           <p class="hero-lede" data-i18n-html="hero.lede"></p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#projets" data-i18n="hero.ctaProjects"></a>
@@ -467,21 +470,6 @@ footer{
           <dl class="facts" id="facts"></dl>
         </div>
 
-        <figure class="figure" id="conv-figure">
-          <div class="figure-plot">
-            <canvas id="conv-canvas" width="512" height="512" role="img" aria-label="Banc d'essai de convolution : photo originale a gauche, filtree a droite"></canvas>
-            <span class="axis w" data-i18n="hero.source"></span>
-            <span class="axis e" id="conv-name"></span>
-          </div>
-          <div class="kernel-row" id="kernel-row" role="group" aria-label="Opération de traitement d'images"></div>
-          <div class="slider-row">
-            <label for="split" data-i18n="hero.split"></label>
-            <input type="range" id="split" min="0" max="100" value="48" step="1">
-            <output for="split" id="split-out">48&nbsp;%</output>
-          </div>
-          <div class="kernel-info" id="kernel-info" aria-hidden="true"></div>
-          <figcaption data-i18n-html="hero.caption"></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -537,6 +525,32 @@ footer{
         <p class="lede" data-i18n="proj.sub" style="margin-top:10px"></p>
       </div>
       <div class="proj-grid" id="proj-grid"></div>
+    </section>
+
+    <!-- ========== LABO D'IMAGERIE ========== -->
+    <section id="labo">
+      <p class="eyebrow" data-i18n="nav.lab"></p>
+      <div class="sec-intro">
+        <h2 data-i18n="lab.h"></h2>
+        <p class="lede" data-i18n="lab.sub" style="margin-top:10px"></p>
+      </div>
+      <div class="lab-wrap">
+        <figure class="figure" id="conv-figure">
+          <div class="figure-plot">
+            <canvas id="conv-canvas" width="512" height="512" role="img" aria-label="Banc d'essai de convolution : photo originale a gauche, filtree a droite"></canvas>
+            <span class="axis w" data-i18n="hero.source"></span>
+            <span class="axis e" id="conv-name"></span>
+          </div>
+          <div class="kernel-row" id="kernel-row" role="group" aria-label="Opération de traitement d'images"></div>
+          <div class="slider-row">
+            <label for="split" data-i18n="hero.split"></label>
+            <input type="range" id="split" min="0" max="100" value="48" step="1">
+            <output for="split" id="split-out">48&nbsp;%</output>
+          </div>
+          <div class="kernel-info" id="kernel-info" aria-hidden="true"></div>
+          <figcaption data-i18n-html="hero.caption"></figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ========== COURS ========== -->
@@ -599,13 +613,16 @@ const T = {
   fr: {
     "nav.about":"À propos", "nav.skills":"Compétences", "nav.experience":"Parcours",
     "nav.quotes":"Témoignages",
-    "nav.projects":"Projets", "nav.courses":"Cours & compétences", "nav.education":"Formation",
+    "nav.projects":"Projets", "nav.lab":"Labo d'imagerie", "nav.courses":"Cours & compétences", "nav.education":"Formation",
     "nav.contact":"Contact",
-    "quotes.h":"Ce que disent mes employeurs",
-    "quotes.sub":"Toutes ces citations sont tirées de documents signés — rétroaction finale de stage de l'Université de Sherbrooke et lettre de recommandation. Je peux fournir les originaux sur demande.",
+    "quotes.h":"Ce qu'en dit mon employeur",
+    "lab.h":"Seize opérations de traitement d'images, en direct",
+    "lab.sub":"Un petit banc d'essai écrit à la main, sans bibliothèque, à partir de mes cours d'imagerie. Choisissez une opération et glissez sur l'image.",
+    "quotes.sub":"Ces citations sont tirées de la rétroaction finale de stage signée, Université de Sherbrooke. Je peux fournir l'original sur demande.",
     "railCta":"Disponible pour un poste à temps plein — janvier 2027",
     "hero.status":"Disponible — janvier 2027",
-    "hero.lede":"Je viens de terminer mon <strong>baccalauréat en informatique et sciences de l'image</strong> à l'Université de Sherbrooke (décembre 2026). Je construis des logiciels qui voient, calculent et tiennent en production — du pixel jusqu'au microcontrôleur.",
+    "hero.lede":"Je viens de terminer mon <strong>baccalauréat en informatique et sciences de l'image</strong> à l'Université de Sherbrooke (décembre 2026). J'ai dirigé une équipe de quatre sur une plateforme web complète, développée par spécifications avec GitHub Spec Kit, et je tiens en production le logiciel et l'électronique de salles d'évasion. Développement web, embarqué, données ou vision : je livre.",
+    "hero.role":"Développeur logiciel <span style=\"color:var(--ink-faint)\">·</span> chef de projet",
     "hero.ctaProjects":"Voir les projets",
     "hero.ctaContact":"Me contacter",
     "hero.ctaCv":"CV (PDF)",
@@ -637,13 +654,16 @@ const T = {
   en: {
     "nav.about":"About", "nav.skills":"Skills", "nav.experience":"Path",
     "nav.quotes":"References",
-    "nav.projects":"Projects", "nav.courses":"Coursework", "nav.education":"Education",
+    "nav.projects":"Projects", "nav.lab":"Imaging lab", "nav.courses":"Coursework", "nav.education":"Education",
     "nav.contact":"Contact",
-    "quotes.h":"What my employers say",
-    "quotes.sub":"Every quote here is taken from a signed document — the Université de Sherbrooke final internship evaluation and a letter of recommendation. Originals available on request. Translated from French.",
+    "quotes.h":"What my employer says",
+    "lab.h":"Sixteen image-processing operations, live",
+    "lab.sub":"A small hand-written test bench, no library, built from my imaging courses. Pick an operation and drag across the image.",
+    "quotes.sub":"These quotes come from the signed Université de Sherbrooke final internship evaluation. Original available on request. Translated from French.",
     "railCta":"Available for full-time work — January 2027",
     "hero.status":"Available — January 2027",
-    "hero.lede":"I just completed my <strong>B.Sc. in Computer Science & Image Science</strong> at Université de Sherbrooke (December 2026). I build software that sees, computes and holds up in production — from the pixel to the microcontroller.",
+    "hero.lede":"I just completed my <strong>B.Sc. in Computer Science & Image Science</strong> at Université de Sherbrooke (December 2026). I led a four-person team on a full web platform built spec-first with GitHub Spec Kit, and I keep the software and electronics of escape rooms running in production. Web, embedded, data or vision: I deliver.",
+    "hero.role":"Software developer <span style=\"color:var(--ink-faint)\">·</span> project lead",
     "hero.ctaProjects":"See the projects",
     "hero.ctaContact":"Get in touch",
     "hero.ctaCv":"Résumé (PDF)",
@@ -956,7 +976,7 @@ const AWARDS = [
    ============================================================ */
 const NAV_IDS = [
   ["apropos","nav.about"],["competences","nav.skills"],["experience","nav.experience"],
-  ["temoignages","nav.quotes"],["projets","nav.projects"],["cours","nav.courses"],
+  ["temoignages","nav.quotes"],["projets","nav.projects"],["labo","nav.lab"],["cours","nav.courses"],
   ["formation","nav.education"],["contact","nav.contact"]
 ];
 
