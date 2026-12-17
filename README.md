@@ -1,4 +1,4 @@
-# Portfolio — Abdoul Malick Oumarou Allassane
+# Portfolio — Malick Oumarou
 
 Site statique, aucune dépendance. Tout le contenu vit dans les objets JavaScript
 en bas de `index.html` (`SITE`, `T`, `FACTS`, `ABOUT`, `SKILLS`, `TIMELINE`,
@@ -8,7 +8,7 @@ le HTML se génère tout seul, en français et en anglais.
 ## Structure
 
     index.html                   le site complet (HTML + CSS + JS)
-    assets/curriculum_vitae.pdf  le CV derrière le bouton « CV (PDF) »
+    assets/CV_Malick-Oumarou_FR.pdf  le CV derrière le bouton « CV (PDF) »
     assets/img/                  photos et captures d'écran
     assets/video/                les rendus du pipeline animpipe
     .nojekyll                    sert les fichiers tels quels sur GitHub Pages
