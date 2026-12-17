@@ -181,7 +181,7 @@ p{margin:0 0 1em;max-width:66ch}
 .hero-role{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin:-4px 0 18px;color:var(--ink);max-width:34ch}
 .lab-wrap{max-width:420px}
 @media (min-width:820px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px}
 }
 .hero h1{
   font-size:var(--s-4);font-weight:700;line-height:.98;letter-spacing:-.035em;
@@ -351,6 +351,26 @@ input[type=range]{flex:1;accent-color:var(--accent);height:20px;min-width:0}
 .shots img.pos-center{object-position:center}
 .shots figcaption{font-family:var(--mono);font-size:.63rem;color:var(--ink-faint);padding:5px 7px;line-height:1.4;border-top:1px solid var(--line-soft)}
 .proj.is-wide{grid-column:1/-1}
+.proj-txt,.proj-media{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:1000px){
+  .proj.has-media{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:30px;align-items:start}
+  .proj.has-media.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .proj.has-media.flip .proj-media{order:-1}
+  .proj-media .reel{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .tl > li{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:34px}
+  .tl > li > .tl-period,.tl > li > h3,.tl > li > .org{grid-column:1}
+  .tl > li > ul,.tl > li > .quote{grid-column:2;grid-row:1 / span 3;margin-top:0}
+  .lab-wrap{max-width:none;display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;align-items:start}
+  .lab-wrap .figure{grid-column:1;grid-row:1}
+  .lab-side{grid-column:2;grid-row:1}
+}
+.lab-side p{font-size:1.02rem;line-height:1.7;color:var(--ink-dim);max-width:58ch}
+.hero-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:center;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .18s}
+.hero-feat:hover{border-color:var(--accent)}
+.hero-feat img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;border-radius:3px;border:1px solid var(--line-soft)}
+.hf-t{grid-column:1/-1;font-family:var(--display);font-weight:600;font-size:1rem;margin-top:4px}
+.hero-facts{grid-column:1/-1}
+.hf-s{grid-column:1/-1;font-size:.86rem;color:var(--ink-dim);line-height:1.5}
 .reel-note{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-faint);margin:6px 0 0}
 .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:8px 0 2px}
 .reel figure{margin:0}
@@ -467,8 +487,14 @@ footer{
             <a class="btn" href="#contact" data-i18n="hero.ctaContact"></a>
             <a class="btn" id="cv-link" href="assets/CV_Malick-Oumarou_FR.pdf" data-i18n="hero.ctaCv"></a>
           </div>
-          <dl class="facts" id="facts"></dl>
         </div>
+        <a class="hero-feat" href="#projets">
+          <img src="assets/img/projets/platecolab-ligue.jpg" alt="PlateCoLab — page Ma ligue">
+          <img src="assets/img/projets/platecolab-kanban.jpg" alt="PlateCoLab — tableau Kanban">
+          <span class="hf-t" data-i18n="hero.feat"></span>
+          <span class="hf-s" data-i18n="hero.featSub"></span>
+        </a>
+        <dl class="facts hero-facts" id="facts"></dl>
 
       </div>
     </section>
@@ -535,6 +561,7 @@ footer{
         <p class="lede" data-i18n="lab.sub" style="margin-top:10px"></p>
       </div>
       <div class="lab-wrap">
+        <div class="lab-side"><p data-i18n-html="hero.caption"></p></div>
         <figure class="figure" id="conv-figure">
           <div class="figure-plot">
             <canvas id="conv-canvas" width="512" height="512" role="img" aria-label="Banc d'essai de convolution : photo originale a gauche, filtree a droite"></canvas>
@@ -548,7 +575,6 @@ footer{
             <output for="split" id="split-out">48&nbsp;%</output>
           </div>
           <div class="kernel-info" id="kernel-info" aria-hidden="true"></div>
-          <figcaption data-i18n-html="hero.caption"></figcaption>
         </figure>
       </div>
     </section>
@@ -616,6 +642,8 @@ const T = {
     "nav.projects":"Projets", "nav.lab":"Labo d'imagerie", "nav.courses":"Cours & compétences", "nav.education":"Formation",
     "nav.contact":"Contact",
     "quotes.h":"Ce qu'en dit mon employeur",
+    "hero.feat":"Projet phare — PlateCoLab",
+    "hero.featSub":"Plateforme de gestion de projets avec trophées et ligues — j'ai dirigé l'équipe et le développement par spécifications. Voir le projet →",
     "lab.h":"Seize opérations de traitement d'images, en direct",
     "lab.sub":"Un petit banc d'essai écrit à la main, sans bibliothèque, à partir de mes cours d'imagerie. Choisissez une opération et glissez sur l'image.",
     "quotes.sub":"Ces citations sont tirées de la rétroaction finale de stage signée, Université de Sherbrooke. Je peux fournir l'original sur demande.",
@@ -634,7 +662,7 @@ const T = {
     "skills.h":"Ce que je sais faire, et où je l'ai fait",
     "skills.sub":"Chaque compétence ci-dessous vient d'un cours complété, d'un projet livré ou d'un poste occupé — rien n'est décoratif.",
     "exp.h":"Parcours",
-    "exp.sub":"Du lycée à Maradi jusqu'à une salle d'évasion à Sherbrooke, en passant par un bar de 500 places à Marseille.",
+    "exp.sub":"Trois ans chez le même employeur, de maître de jeu à chef d'équipe, en parallèle d'un baccalauréat terminé en décembre 2026.",
     "proj.h":"Projets",
     "proj.sub":"Travaux académiques, projets professionnels et outils personnels. Les projets marqués d'un liseré rose sont ceux où j'ai dirigé l'équipe ou porté l'ensemble de la réalisation.",
     "courses.h":"Compétences par cours",
@@ -644,7 +672,7 @@ const T = {
     "edu.awardsH":"Distinctions et bourses",
     "edu.offCode":"<b>Hors du code</b>1<sup>re</sup> place à l'Open de Tunisie de taekwondo et formation technique Kyorugi sous la direction de l'internationale Amani Layouni. La compétition m'a appris ce que la discipline et la préparation valent, bien avant que je l'applique à un projet logiciel.",
     "contact.h":"Parlons-en",
-    "contact.sub":"Je cherche un poste à temps plein en développement logiciel, vision par ordinateur ou systèmes embarqués, à partir de janvier 2027. Sherbrooke, Montréal ou à distance.",
+    "contact.sub":"Je cherche un poste à temps plein en informatique — développement, données, soutien TI ou gestion de projet, avec un faible pour l'imagerie et la vision — à partir de janvier 2027. Sherbrooke et environs, Montréal ou à distance.",
     "c.email":"Courriel","c.school":"Courriel UdeS","c.linkedin":"LinkedIn","c.github":"GitHub","c.cv":"Curriculum vitæ",
     "foot.left":"Malick Oumarou — Sherbrooke, Québec",
     "foot.right":"Site conçu et codé par mes soins · figure d'ouverture calculée dans le navigateur",
@@ -657,6 +685,8 @@ const T = {
     "nav.projects":"Projects", "nav.lab":"Imaging lab", "nav.courses":"Coursework", "nav.education":"Education",
     "nav.contact":"Contact",
     "quotes.h":"What my employer says",
+    "hero.feat":"Flagship project — PlateCoLab",
+    "hero.featSub":"A project-management platform with trophies and leagues — I led the team and the spec-driven development. See the project →",
     "lab.h":"Sixteen image-processing operations, live",
     "lab.sub":"A small hand-written test bench, no library, built from my imaging courses. Pick an operation and drag across the image.",
     "quotes.sub":"These quotes come from the signed Université de Sherbrooke final internship evaluation. Original available on request. Translated from French.",
@@ -675,7 +705,7 @@ const T = {
     "skills.h":"What I can do, and where I did it",
     "skills.sub":"Every skill below comes from a completed course, a shipped project or a job I held — none of it is decoration.",
     "exp.h":"Path",
-    "exp.sub":"From a high school in Maradi to an escape room in Sherbrooke, by way of a 500-seat bar in Marseille.",
+    "exp.sub":"Three years with the same employer, from game master to team lead, alongside a degree completed in December 2026.",
     "proj.h":"Projects",
     "proj.sub":"Academic work, professional builds and personal tools. Projects with a pink edge are the ones where I led the team or carried the whole build.",
     "courses.h":"Skills, course by course",
@@ -685,7 +715,7 @@ const T = {
     "edu.awardsH":"Awards and scholarships",
     "edu.offCode":"<b>Away from the keyboard</b>First place at the Tunisia Taekwondo Open, and Kyorugi technical training under international competitor Amani Layouni. Competition taught me what discipline and preparation are worth long before I applied it to a software project.",
     "contact.h":"Let's talk",
-    "contact.sub":"I'm looking for a full-time role in software development, computer vision or embedded systems, starting January 2027. Sherbrooke, Montreal or remote.",
+    "contact.sub":"I'm looking for a full-time role in IT — development, data, IT support or project coordination, with a soft spot for imaging and vision — starting January 2027. Sherbrooke area, Montreal or remote.",
     "c.email":"Email","c.school":"University email","c.linkedin":"LinkedIn","c.github":"GitHub","c.cv":"Résumé",
     "foot.left":"Malick Oumarou — Sherbrooke, Québec",
     "foot.right":"Designed and coded by me · opening figure computed in the browser",
@@ -942,7 +972,7 @@ const COURSES = [
 ];
 
 const TESTIMONIALS = [
-  { feature:true,
+  { feature:false,
     who:"David Lessard",
     roleFr:"Propriétaire et superviseur de stage — Fox in a Box : Jeux d'évasion inc.",
     roleEn:"Owner and internship supervisor — Fox in a Box: Jeux d'évasion inc.",
@@ -1063,13 +1093,15 @@ function renderAll(){
   const pg = $("#proj-grid"); pg.innerHTML="";
   PROJECTS.forEach(p=>{
     const o = p[lang];
-    const card = el("article", "proj"+(p.lead?" is-lead":"")+(p.wide?" is-wide":""));
+    const hasMedia = !!(p.reel || p.shots);
+    const card = el("article", "proj is-wide"+(p.lead?" is-lead":"")+(hasMedia?" has-media":"")+(hasMedia && (PROJECTS.indexOf(p)%2)?" flip":""));
+    const txt = el("div","proj-txt"), media = el("div","proj-media");
     const top = el("div","proj-top");
     top.append(el("span","proj-kind",p.kind[lang]), el("span","proj-when",p.when));
-    card.append(top, el("h3",null,o.t), el("p","proj-role",o.r), el("p",null,o.d));
-    const ul = el("ul","bul"); o.b.forEach(b=>ul.append(el("li",null,b))); card.append(ul);
+    txt.append(top, el("h3",null,o.t), el("p","proj-role",o.r), el("p",null,o.d));
+    const ul = el("ul","bul"); o.b.forEach(b=>ul.append(el("li",null,b))); txt.append(ul);
     if(p.reel){
-      if(p.reelNote) card.append(el("p","reel-note",p.reelNote[lang]));
+      if(p.reelNote) media.append(el("p","reel-note",p.reelNote[lang]));
       const r = el("div","reel");
       p.reel.forEach(([src,poster,cap])=>{
         const fig = el("figure");
@@ -1081,12 +1113,12 @@ function renderAll(){
         fig.append(v, el("figcaption",null,cap));
         r.append(fig);
       });
-      card.append(r);
+      media.append(r);
     }
     if(p.shots){
-      if(p.shotsNote) card.append(el("p","reel-note",p.shotsNote[lang]));
+      if(p.shotsNote) media.append(el("p","reel-note",p.shotsNote[lang]));
       const g = el("div","shots");
-      g.style.gridTemplateColumns = "repeat("+Math.min(p.shots.length,6)+",minmax(0,1fr))";
+      g.style.gridTemplateColumns = "repeat("+(p.shots.length===1?1:p.shots.length%3===0?3:2)+",minmax(0,1fr))";
       p.shots.forEach(([src,cap])=>{
         const a = el("a"); a.href = src; a.target="_blank"; a.rel="noopener";
         const fig = el("figure"); fig.style.margin="0";
@@ -1095,9 +1127,10 @@ function renderAll(){
         fig.append(im, el("figcaption",null,cap));
         a.append(fig); g.append(a);
       });
-      card.append(g);
+      media.append(g);
     }
-    const ch = el("ul","chips"); p.chips.forEach(c=>ch.append(el("li",null,c))); card.append(ch);
+    const ch = el("ul","chips"); p.chips.forEach(c=>ch.append(el("li",null,c))); txt.append(ch);
+    card.append(txt); if(hasMedia) card.append(media);
     pg.append(card);
   });
 
